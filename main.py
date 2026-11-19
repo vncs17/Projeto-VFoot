@@ -1,23 +1,51 @@
 from random import randint
 from time import sleep
+from math import round
+
 
 PROB_CHANCE = 15
 PROB_PENALTY = 5
 PROB_PENALTY_GOAL = 67
 PROB_GOAL = 10
 
+INITIAL_MINUTE = 1
+FINAL_MINUTE = 90
+
+
+class Team():
+    def __init__(self, name, gk_quality, cb_quality, mf_quality, st_quality):
+        self.name = name
+        self.gk_quality = gk_quality
+        self.cb_quality = cb_quality
+        self.mf_quality = mf_quality
+        self.st_quality = st_quality
+        self.first_possession = (self.cb_quality + self.mf_quality) / 2
+
+
 
 def main():
-    teams = {i: 0 for i in ["A","B"]}
 
-    simulation = input("Assistir partida? [S/N] ").lower() == "s"
+    simulation = input("Assistir partida [S/N]? ").lower() == "s"
+
+    time_a = Team("Time A", 9, 7, 8, 5)
+    time_b = Team("Time B", 7, 6, 8, 9)
+
+    prob_possession_a = round(time_a.first_possession / (time_a.first_possession + time_b.first_possession))
+    prob_possession_b = round(time_b.first_possession / (time_a.first_possession + time_b.first_possession))
+    max_prob_possession = time_a if prob_possession_a > prob_possession_b else prob_possession_b
+
 
     # Match Simulation
-    for minute in range(1, 91):
+    for minute in range(INITIAL_MINUTE, FINAL_MINUTE + 1):
         
         # Print time
         if simulation:
             print(f"{minute}\'", end="")
+
+        # Define possession
+        if minute == INITIAL_MINUTE:
+            rand_number = randint(1, 100)
+
 
         # Simulation
         for team in teams:
