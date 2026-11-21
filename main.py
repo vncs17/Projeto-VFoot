@@ -1,12 +1,9 @@
 from random import randint
 from time import sleep
-from math import round
 
-
-PROB_CHANCE = 15
-PROB_PENALTY = 5
+PROB_PENALTY = 1
 PROB_PENALTY_GOAL = 67
-PROB_GOAL = 10
+
 
 INITIAL_MINUTE = 1
 FINAL_MINUTE = 90
@@ -19,67 +16,76 @@ class Team():
         self.cb_quality = cb_quality
         self.mf_quality = mf_quality
         self.st_quality = st_quality
-        self.first_possession = (self.cb_quality + self.mf_quality) / 2
+        self.average_quality = (self.gk_quality + self.cb_quality + self.mf_quality + self.st_quality) / 4
 
+    def first_possession(self):
+        return (self.cb_quality + self.mf_quality) / 2
 
 
 def main():
-
     simulation = input("Assistir partida [S/N]? ").lower() == "s"
 
     time_a = Team("Time A", 9, 7, 8, 5)
-    time_b = Team("Time B", 7, 6, 8, 9)
+    time_b = Team("Time B", 5, 6, 5, 7)
 
-    prob_possession_a = round(time_a.first_possession / (time_a.first_possession + time_b.first_possession))
-    prob_possession_b = round(time_b.first_possession / (time_a.first_possession + time_b.first_possession))
-    max_prob_possession = time_a if prob_possession_a > prob_possession_b else prob_possession_b
+    score = simulate_match(time_a, time_b, simulation)
+
+    # Print result
+    print(f"Resultado: Time A {score[time_a]}-{score[time_b]} Time B")
 
 
-    # Match Simulation
-    for minute in range(INITIAL_MINUTE, FINAL_MINUTE + 1):
-        
+def simulate_match(home: Team, away: Team, simulation):
+    score = {x: 0 for x in [home, away]}
+
+    for minute in range(INITIAL_MINUTE, FINAL_MINUTE + 1):       
         # Print time
         if simulation:
             print(f"{minute}\'", end="")
 
-        # Define possession
+        # Define initial possession
         if minute == INITIAL_MINUTE:
-            rand_number = randint(1, 100)
+            possession = home
+            defending = away
+        if minute == 46:
+            possession = away
+            defending = home
 
 
         # Simulation
-        for team in teams:
-            if simulate_attack(team, teams, simulation):
-                break
-        else:
-            if simulation:
-                print()
+        if not simulate_attack(possession, defending, score, simulation, home, away) and simulation:
+            print()
+
+        if randint(1, 100) > round(possession.average_quality / (possession.average_quality + defending.average_quality) * 100):
+            possession, defending = defending, possession     
 
         # Half-Time
-        if minute == 45:
-            if simulation:
-                print("Intervalo!")
-                sleep(2)
-        else:
-            if simulation:
-                sleep(0.15)
-
-    # Print result
-    print(f"Resultado: Time A {teams["A"]}-{teams["B"]} Time B")
-
-
-def simulate_attack(team, teams, simulation):
-    # Goal Chance
-    if randint(1, 100) <= PROB_CHANCE:
-        if simulation:
-            print(f" O time {team} tem uma grande chance de fazer o gol!")
+        if minute == 45 and simulation:
+            print("Intervalo!")
             sleep(2)
+        elif simulation:
+            sleep(0.3)
 
-        if simulate_penalty(team, teams, simulation):
+    return score
+
+
+def simulate_attack(possession: Team, defending: Team, score, simulation, home, away):
+    # Goal Chance
+    prob_chance = round((possession.mf_quality / (possession.mf_quality + defending.cb_quality * 4)) * 100)
+    if randint(1, 100) <= prob_chance:
+        if simulation:
+            print(f" O {possession.name} tem uma grande chance de fazer o gol!", end="")
+            for i in range(3):
+                print(".", end="", flush=True)
+                sleep(1)
+            print()
+            # sleep(1)
+
+        if simulate_penalty(possession, defending, score, simulation, home, away):
             return True
 
         # Goal
-        if not simulate_goal(team, teams, PROB_GOAL, simulation) and simulation:
+        prob_goal = round((possession.st_quality / (possession.st_quality + defending.gk_quality * 3)) * 100)
+        if not simulate_goal(possession, defending, prob_goal, score, simulation, home, away) and simulation:
             print("E eles erraram!")
             sleep(1)
 
@@ -87,17 +93,20 @@ def simulate_attack(team, teams, simulation):
     return False
 
 
-def simulate_penalty(team, teams, simulation):
+def simulate_penalty(possession: Team, defending: Team, score, simulation, home, away):
     # Penalty
     if randint(1, 100) <= PROB_PENALTY:
         if simulation:
             print("E é pênalti!")
             sleep(1)
-            print("O jogador se prepara para a cobrança. . .")
-            sleep(4)
+            print("O jogador se prepara para a cobrança")
+            for i in range(3):
+                print(".", end="")
+                sleep(1)
+            sleep(2)
 
         # Penalty Goal
-        if not simulate_goal(team, teams, PROB_PENALTY_GOAL, simulation) and simulation:
+        if not simulate_goal(possession, defending, PROB_PENALTY_GOAL, score, simulation, home, away) and simulation:
             print("E ele errou a cobrança!!")
             sleep(1.5)
 
@@ -105,13 +114,12 @@ def simulate_penalty(team, teams, simulation):
     return False
 
 
-def simulate_goal(team, teams, prob_goal, simulation):
+def simulate_goal(possession: Team, defending: Team, prob_goal, score, simulation, home, away):
     if randint(1, 100) <= prob_goal:
-        teams[team] += 1
+        score[possession] += 1
         if simulation:
-            print(f"Gol do time {team}!    Time A {teams["A"]}-{teams["B"]} Time B")
+            print(f"Gol do time {possession.name}!    {home.name} {score[home]}-{score[away]} {away.name}")
             sleep(1.5)
-
         return True
     return False
     
