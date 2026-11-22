@@ -1,5 +1,6 @@
 from random import randint
 from time import sleep
+import csv
 
 PROB_PENALTY = 1
 PROB_PENALTY_GOAL = 67
@@ -23,15 +24,34 @@ class Team():
 
 
 def main():
+    # time_a = Team("Time A", 9, 7, 8, 5)
+    # time_b = Team("Time B", 5, 6, 5, 7)
+
+    teams = []
+
+    with open("clubs.csv", "r") as file:
+        clubs = csv.DictReader(file)
+
+        for club in clubs:
+            teams.append(Team(club["name"], int(club["gk_quality"]), int(club["cb_quality"]), int(club["mf_quality"]), int(club["st_quality"])))
+
+    max_length = max(len(team.name) for team in teams)
+    for idx, team in enumerate(teams):
+        if (idx) % 4 == 0 and idx != 0:
+            print()
+        print(f"[ {idx + 1:>2} ] {team.name:<{max_length}}", end="")
+        print("   ", end="")
+    print()
+
+    home = teams[int(input("Qual o time da casa? ")) - 1]
+    away = teams[int(input("Qual o time visitante? ")) - 1]
+
     simulation = input("Assistir partida [S/N]? ").lower() == "s"
 
-    time_a = Team("Time A", 9, 7, 8, 5)
-    time_b = Team("Time B", 5, 6, 5, 7)
-
-    score = simulate_match(time_a, time_b, simulation)
+    score = simulate_match(home, away, simulation)
 
     # Print result
-    print(f"Resultado: Time A {score[time_a]}-{score[time_b]} Time B")
+    print(f"Resultado: {home.name} {score[home]}-{score[away]} {away.name}")
 
 
 def simulate_match(home: Team, away: Team, simulation):
