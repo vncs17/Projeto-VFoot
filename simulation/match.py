@@ -1,6 +1,6 @@
 from models import Team
 from simulation.d100 import d100
-from simulation.match_events import simulate_attack, simulate_penalty, simulate_goal, goal_message
+from simulation.match_events import goal_message, goal_prob, simulate_attack, simulate_goal, simulate_penalty
 from time import sleep
 
 def simulate_match(home: Team, away: Team, simulation):
@@ -23,8 +23,6 @@ def simulate_match(home: Team, away: Team, simulation):
 
         # Simulation
         if simulate_attack(possession, defending):
-            prob_goal = round((possession.st_quality / (possession.st_quality + defending.gk_quality * 3)) * 100)   
-
             # Print Message
             if simulation:
                 print(f" O {possession.name} tem uma grande chance de fazer o gol!", end="")
@@ -56,10 +54,12 @@ def simulate_match(home: Team, away: Team, simulation):
                     print("E ele errou a cobrança!!")
                     sleep(1.5)
 
-            elif simulate_goal(prob_goal):
+            elif simulate_goal(goal_prob(possession.st_quality, defending.gk_quality)):
                 score[possession] += 1
-                print(goal_message(possession.name, home.name, away.name, f"{score[home]}-{score[away]}"))
-                sleep(1)
+
+                if simulation:
+                    print(goal_message(possession.name, home.name, away.name, f"{score[home]}-{score[away]}"))
+                    sleep(1)
 
             elif simulation:
                 print("E eles erraram!")
