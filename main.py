@@ -15,8 +15,9 @@ def main():
             teams.append(Team(club["name"], int(club["gk_quality"]), int(club["cb_quality"]), int(club["mf_quality"]), int(club["st_quality"])))
 
     max_length = max(len(team.name) for team in teams)
+    NUM_COLUMNS = 4
     for idx, team in enumerate(teams):
-        if (idx) % 4 == 0 and idx != 0:
+        if (idx) % NUM_COLUMNS == 0 and idx != 0:
             print()
         print(f"[ {idx + 1:>2} ] {team.name:<{max_length}}", end="")
         print("   ", end="")
