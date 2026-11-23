@@ -1,1 +1,15 @@
+# Python: arquivos compilados e cache
+__pycache__/
+*.py[cod]
+
+# Arquivos de configuração locais
+.env
+.venv/
+venv/
+
+# Arquivos temporários do Windows
+desktop.ini
+Thumbs.db
+
+# Pasta de arquivos ignorados
 ignored/
