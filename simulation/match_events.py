@@ -1,9 +1,8 @@
-from models.team import Team
 from simulation.d100 import d100
 
 
 def goal_prob(attacking, defending):
-    defense_multiplier = 3
+    defense_multiplier = 5
     percent = 100
     return round((attacking / (attacking + defending * defense_multiplier)) * percent)
 
@@ -14,7 +13,7 @@ def possession_change(attacking_average, defending_average):
 
 
 def simulate_chance(attacking: int, defending: int):
-    defense_multiplier = 3
+    defense_multiplier = 4
     percent = 100
     prob_chance = round((attacking / (attacking + defending * defense_multiplier)) * percent)
     return d100() <= prob_chance

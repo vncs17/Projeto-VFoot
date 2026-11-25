@@ -1,5 +1,3 @@
-from random import randint
-from time import sleep
 from models import Team
 from simulation import simulate_match
 import csv

@@ -34,7 +34,7 @@ def simulate_match(home: Team, away: Team, is_watching: bool):
                     score[possession] += 1
 
                     if is_watching:
-                        display.show_goal()
+                        display.show_goal(possession.name, home.name, away.name, f"{score[home]}-{score[away]}")
 
                 elif is_watching:
                     display.show_miss("penalty")

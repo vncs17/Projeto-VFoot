@@ -19,12 +19,12 @@ def show_penalty():
     sleep(2)
 
 
-def show_miss(type: str):
-    if type == "penalty":
+def show_miss(miss_type: str):
+    if miss_type == "penalty":
         print("   E ele errou a cobrança!!")
         sleep(1.5)
 
-    elif type == "chance":
+    elif miss_type == "chance":
         print("   E eles erraram!")
         sleep(1)
 
@@ -52,5 +52,5 @@ def not_watching():
     dots(1)
     print()
 
-def wait(time: int):
+def wait(time: float):
     sleep(time)
