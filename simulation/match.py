@@ -47,7 +47,7 @@ def simulate_match(home: Team, away: Team, simulation):
                     score[possession] += 1
 
                     if simulation:
-                        print(goal_message(possession.name, home.name, away.name, f"{score[home]-score[away]}"))
+                        print(goal_message(possession.name, home.name, away.name, f"{score[home]}-{score[away]}"))
                         sleep(1.5)
 
                 elif simulation:

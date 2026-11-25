@@ -16,7 +16,6 @@ def simulate_attack(possession: Team, defending: Team):
 
 
 def simulate_goal(prob_goal):
-
     return d100() <= prob_goal
 
 

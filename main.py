@@ -8,7 +8,7 @@ import csv
 def main():
     teams = []
 
-    with open("clubs.csv", "r") as file:
+    with open("clubs.csv", "r", encoding="utf-8") as file:
         clubs = csv.DictReader(file)
 
         for club in clubs:
