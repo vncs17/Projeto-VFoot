@@ -26,9 +26,9 @@ def main():
     home = teams[int(input("Qual o time da casa? ")) - 1]
     away = teams[int(input("Qual o time visitante? ")) - 1]
 
-    simulation = input("Assistir partida [S/N]? ").lower() == "s"
+    is_watching = input("Assistir partida [S/N]? ").lower() == "s"
 
-    score = simulate_match(home, away, simulation)
+    score = simulate_match(home, away, is_watching)
 
     # Print result
     print(f"Resultado: {home.name} {score[home]}-{score[away]} {away.name}")

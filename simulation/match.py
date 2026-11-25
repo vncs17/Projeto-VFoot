@@ -1,17 +1,17 @@
 from models import Team
 from simulation.d100 import d100
-from simulation.match_events import goal_message, goal_prob, simulate_attack, simulate_goal, simulate_penalty
-from time import sleep
+from simulation.match_events import goal_prob, possession_change, simulate_chance, simulate_goal, simulate_penalty
+import simulation.display as display
 
-def simulate_match(home: Team, away: Team, simulation):
+def simulate_match(home: Team, away: Team, is_watching: bool):
     score = {x: 0 for x in [home, away]}
    
     INITIAL_MINUTE = 1
     FINAL_MINUTE = 90
     for minute in range(INITIAL_MINUTE, FINAL_MINUTE + 1):       
         # Print time
-        if simulation:
-            print(f"{minute}\'", end="", flush=True)
+        if is_watching:
+            display.show_minute(minute)
 
         # Define initial possession
         if minute == INITIAL_MINUTE:
@@ -21,62 +21,47 @@ def simulate_match(home: Team, away: Team, simulation):
             possession = away
             defending = home
 
-        # Simulation
-        if simulate_attack(possession, defending):
-            # Print Message
-            if simulation:
-                print(f" O {possession.name} tem uma grande chance de fazer o gol!", end="")
-                for i in range(3):
-                    print(".", end="", flush=True)
-                    sleep(1)
-                print()
-                # sleep(1)
+        if simulate_chance(possession.mf_quality, defending.cb_quality):
+            if is_watching:
+                display.show_chance(possession.name)
                 
             if simulate_penalty():
-                if simulation:
-                    print("E é pênalti!")
-                    sleep(1)
-                    print("O jogador se prepara para a cobrança", end="")
-                    for i in range(3):
-                        print(".", end="", flush=True)
-                        sleep(1)
-                    sleep(2)
+                if is_watching:
+                    display.show_penalty()
 
                 PROB_PENALTY_GOAL = 67
                 if simulate_goal(PROB_PENALTY_GOAL):
                     score[possession] += 1
 
-                    if simulation:
-                        print(goal_message(possession.name, home.name, away.name, f"{score[home]}-{score[away]}"))
-                        sleep(1.5)
+                    if is_watching:
+                        display.show_goal()
 
-                elif simulation:
-                    print("E ele errou a cobrança!!")
-                    sleep(1.5)
+                elif is_watching:
+                    display.show_miss("penalty")
 
             elif simulate_goal(goal_prob(possession.st_quality, defending.gk_quality)):
                 score[possession] += 1
 
-                if simulation:
-                    print(goal_message(possession.name, home.name, away.name, f"{score[home]}-{score[away]}"))
-                    sleep(1)
+                if is_watching:
+                    display.show_goal(possession.name, home.name, away.name, f"{score[home]}-{score[away]}")
 
-            elif simulation:
-                print("E eles erraram!")
-                sleep(1)
+            elif is_watching:
+                display.show_miss("chance")
 
-        elif simulation:
-            print()
+        elif is_watching:
+            display.show_skip()
             
-        prob_possession_change = round(possession.average_quality / (possession.average_quality + defending.average_quality) * 100)
+        prob_possession_change = possession_change(possession.average_quality, defending.average_quality)
         if d100() > prob_possession_change:
             possession, defending = defending, possession     
 
         # Half-Time
-        if minute == 45 and simulation:
-            print("Intervalo!")
-            sleep(2)
-        elif simulation:
-            sleep(0.3)
+        if minute == 45 and is_watching:
+            display.show_half_time()
+        elif is_watching:
+            display.wait(0.3)
+
+    if not is_watching:
+        display.not_watching()
 
     return score
