@@ -1,0 +1,221 @@
+﻿player_id;name;team_id;team;position;age;gk_talent;defense;passing;shooting
+1;Mycael;1;Athletico-PR;gk;21;7;2;6;1
+2;Dantas;1;Athletico-PR;cb;21;1;7;6;2
+3;Aguirre;1;Athletico-PR;cb;29;1;7;6;3
+4;Arthur Dias;1;Athletico-PR;cb;18;1;6;5;2
+5;Gilberto;1;Athletico-PR;cb;20;1;6;6;4
+6;Luiz Gustavo;1;Athletico-PR;mf;38;1;7;7;5
+7;Jadson;1;Athletico-PR;mf;32;1;7;7;5
+8;Zapelli;1;Athletico-PR;mf;23;1;4;8;7
+9;Esquivel;1;Athletico-PR;cb;24;1;6;7;4
+10;Mendoza;1;Athletico-PR;st;34;1;3;6;8
+11;Vargas;1;Athletico-PR;st;37;1;3;6;8
+12;Everson;2;Atlético-MG;gk;35;8;2;7;1
+13;Natanael;2;Atlético-MG;cb;23;1;6;6;4
+14;Vitor Hugo;2;Atlético-MG;cb;34;1;7;6;3
+15;Ruan;2;Atlético-MG;cb;26;1;7;6;3
+16;Renan Lodi;2;Atlético-MG;cb;27;1;7;7;4
+17;Kevin Castaño;2;Atlético-MG;mf;25;1;7;7;5
+18;Igor Gomes;2;Atlético-MG;mf;27;1;5;7;6
+19;Victor Hugo;2;Atlético-MG;mf;22;1;4;7;7
+20;Bernard;2;Atlético-MG;st;34;1;3;8;7
+21;Cuello;2;Atlético-MG;st;26;1;3;6;8
+22;Thiago Borbas;2;Atlético-MG;st;24;1;3;6;8
+23;Ronaldo;3;Bahia;gk;30;7;2;6;1
+24;Marcos Victor;3;Bahia;cb;24;1;7;6;2
+25;David Duarte;3;Bahia;cb;31;1;7;6;3
+26;Kanu;3;Bahia;cb;29;1;7;5;2
+27;Luciano Juba;3;Bahia;cb;27;1;6;8;5
+28;Nicolás Acevedo;3;Bahia;mf;27;1;7;7;4
+29;Erick;3;Bahia;mf;29;1;5;7;6
+30;Rodrigo Nestor;3;Bahia;mf;26;1;4;8;7
+31;Kike Olivera;3;Bahia;st;24;1;3;6;8
+32;Erick Pulga;3;Bahia;st;26;1;3;6;8
+33;Alejo Veliz;3;Bahia;st;23;1;3;5;8
+34;Gabriel Batista;4;Botafogo;gk;28;7;2;6;1
+35;Vitinho;4;Botafogo;cb;26;1;6;6;5
+36;Ferraresi;4;Botafogo;cb;28;1;8;6;3
+37;Arthur Chaves;4;Botafogo;cb;25;1;7;6;3
+38;Alex Telles;4;Botafogo;cb;33;1;7;8;6
+39;Domingos Andrade;4;Botafogo;mf;23;1;6;7;5
+40;Danilo;4;Botafogo;mf;25;1;7;7;7
+41;Ziyech;4;Botafogo;st;33;1;3;9;8
+42;Montoro;4;Botafogo;mf;19;1;3;8;7
+43;Matheus Martins;4;Botafogo;st;23;1;3;6;8
+44;Tiquinho Soares;4;Botafogo;st;35;1;3;6;8
+45;Gabriel Werner;5;Chapecoense;gk;22;6;2;5;1
+46;Kauan Faria;5;Chapecoense;cb;22;1;6;5;2
+47;Victor Caetano;5;Chapecoense;cb;28;1;7;5;2
+48;Eduardo Doma;5;Chapecoense;cb;27;1;7;5;2
+49;Heitor;5;Chapecoense;cb;25;1;6;6;3
+50;Fernando;5;Chapecoense;cb;26;1;6;6;3
+51;Camilo;5;Chapecoense;mf;27;1;6;7;5
+52;David;5;Chapecoense;mf;21;1;5;6;5
+53;Max Alves;5;Chapecoense;mf;25;1;4;7;6
+54;Bruno Tubarão;5;Chapecoense;st;30;1;4;6;6
+55;Túlio Eduardo;5;Chapecoense;st;22;1;2;5;7
+56;Hugo Souza;6;Corinthians;gk;27;8;2;7;1
+57;Matheuzinho;6;Corinthians;cb;25;1;6;7;4
+58;André Ramalho;6;Corinthians;cb;33;1;8;7;3
+59;Gustavo Henrique;6;Corinthians;cb;32;1;8;6;3
+60;Fabrizio Angileri;6;Corinthians;cb;31;1;7;7;4
+61;Breno Bidon;6;Corinthians;mf;21;1;6;8;6
+62;André;6;Corinthians;mf;20;1;6;7;6
+63;Rodrigo Garro;6;Corinthians;mf;28;1;3;9;8
+64;Kaio César;6;Corinthians;st;22;1;3;6;8
+65;Matheus Bidu;6;Corinthians;cb;27;1;6;7;4
+66;Memphis Depay;6;Corinthians;st;32;1;3;8;9
+67;Pedro Morisco;7;Coritiba;gk;22;7;2;6;1
+68;Tinga;7;Coritiba;cb;33;1;6;6;3
+69;Tiago Cóser;7;Coritiba;cb;22;1;6;5;2
+70;Bruno Melo;7;Coritiba;cb;34;1;7;5;2
+71;Felipe Jonatan;7;Coritiba;cb;28;1;6;7;4
+72;Thiago Santos;7;Coritiba;mf;37;1;7;6;3
+73;Sebastián Gómez;7;Coritiba;mf;30;1;7;7;4
+74;Vini Paulista;7;Coritiba;mf;25;1;6;7;5
+75;Josué;7;Coritiba;mf;36;1;4;8;6
+76;Breno Lopes;7;Coritiba;st;30;1;3;6;8
+77;Pedro Rocha;7;Coritiba;st;32;1;3;6;8
+78;Otávio;8;Cruzeiro;gk;20;7;2;5;1
+79;Fagner;8;Cruzeiro;cb;37;1;7;8;4
+80;Fabrício Bruno;8;Cruzeiro;cb;30;1;8;6;3
+81;Jonathan Jesus;8;Cruzeiro;cb;22;1;7;6;3
+82;Gabriel Rojas;8;Cruzeiro;cb;29;1;6;7;4
+83;Zé Lucas;8;Cruzeiro;mf;18;1;6;6;4
+84;Matheus Henrique;8;Cruzeiro;mf;28;1;6;8;5
+85;Matheus Pereira;8;Cruzeiro;mf;30;1;4;9;8
+86;Bruno Rodrigues;8;Cruzeiro;st;29;1;3;6;8
+87;Marquinhos;8;Cruzeiro;st;27;1;3;6;7
+88;Neyser Villarreal;8;Cruzeiro;st;21;1;2;6;8
+89;Agustín Rossi;9;Flamengo;gk;30;9;2;7;1
+90;Varela;9;Flamengo;cb;33;1;7;7;4
+91;Léo Ortiz;9;Flamengo;cb;30;1;8;8;3
+92;Danilo;9;Flamengo;cb;35;1;8;7;3
+93;Alex Sandro;9;Flamengo;cb;35;1;7;8;4
+94;Jorginho;9;Flamengo;mf;34;1;6;9;5
+95;Lucas Paquetá;9;Flamengo;mf;29;1;6;9;8
+96;Arrascaeta;9;Flamengo;mf;32;1;3;10;9
+97;Carrascal;9;Flamengo;st;28;1;3;8;8
+98;Samuel Lino;9;Flamengo;st;26;1;3;7;8
+99;Pedro;9;Flamengo;st;29;1;3;6;9
+100;Fábio;10;Fluminense;gk;45;8;2;7;1
+101;Guga;10;Fluminense;cb;28;1;6;7;4
+102;Ignácio;10;Fluminense;cb;29;1;7;6;3
+103;Thiago Silva;10;Fluminense;cb;42;1;9;8;3
+104;Renê;10;Fluminense;cb;33;1;7;7;4
+105;Martinelli;10;Fluminense;mf;25;1;7;8;5
+106;Hércules;10;Fluminense;mf;26;1;8;7;6
+107;Lucho Acosta;10;Fluminense;mf;32;1;3;9;8
+108;Canobbio;10;Fluminense;st;28;1;4;7;8
+109;Savarino;10;Fluminense;st;29;1;3;9;8
+110;Hulk;10;Fluminense;st;40;1;5;7;10
+111;Weverton;11;Grêmio;gk;38;8;2;7;1
+112;Gustavo Martins;11;Grêmio;cb;24;1;7;6;3
+113;Balbuena;11;Grêmio;cb;35;1;8;6;3
+114;Wallace;11;Grêmio;cb;21;1;6;5;2
+115;Diego Caito;11;Grêmio;cb;22;1;6;6;4
+116;Noriega;11;Grêmio;mf;25;1;7;7;4
+117;Villasanti;11;Grêmio;mf;29;1;8;7;5
+118;Marlon;11;Grêmio;cb;29;1;7;7;4
+119;Pavón;11;Grêmio;st;30;1;3;7;8
+120;Amuzu;11;Grêmio;st;27;1;3;6;8
+121;Carlos Vinícius;11;Grêmio;st;31;1;3;6;8
+122;Kauan Jesus;12;Internacional;gk;23;6;2;5;1
+123;Bruno Gomes;12;Internacional;cb;25;1;7;6;4
+124;Gabriel Mercado;12;Internacional;cb;39;1;8;6;3
+125;Juninho;12;Internacional;cb;31;1;7;6;3
+126;Braian Aguirre;12;Internacional;cb;26;1;6;6;4
+127;Rodrigo Villagra;12;Internacional;mf;25;1;7;7;4
+128;Thiago Maia;12;Internacional;mf;29;1;7;7;5
+129;Matheus Bahia;12;Internacional;cb;27;1;6;7;4
+130;Johan Carbonero;12;Internacional;st;26;1;3;6;8
+131;Vitinho;12;Internacional;st;27;1;3;6;8
+132;Alerrandro;12;Internacional;st;26;1;3;6;8
+133;Walter;13;Mirassol;gk;38;8;2;6;1
+134;Igor Formiga;13;Mirassol;cb;27;1;6;6;4
+135;João Victor;13;Mirassol;cb;28;1;7;6;3
+136;Lucas Oliveira;13;Mirassol;cb;29;1;7;6;3
+137;Reinaldo;13;Mirassol;cb;36;1;6;8;5
+138;Denilson;13;Mirassol;mf;25;1;7;6;4
+139;Aldo Filho;13;Mirassol;mf;22;1;6;7;4
+140;Eduardo;13;Mirassol;mf;34;1;6;7;5
+141;Carlos Eduardo;13;Mirassol;st;27;1;3;6;8
+142;Alesson;13;Mirassol;st;27;1;3;6;8
+143;Bruno Santos;13;Mirassol;st;24;1;3;6;8
+144;Carlos Miguel;14;Palmeiras;gk;27;8;2;6;1
+145;Bruno Fuchs;14;Palmeiras;cb;27;1;7;7;3
+146;Gustavo Gómez;14;Palmeiras;cb;33;1;9;6;4
+147;Benedetti;14;Palmeiras;cb;19;1;6;5;2
+148;Giay;14;Palmeiras;cb;22;1;7;6;4
+149;Marlon Freitas;14;Palmeiras;mf;31;1;7;8;5
+150;Lucas Evangelista;14;Palmeiras;mf;31;1;7;8;6
+151;Arthur;14;Palmeiras;cb;20;1;6;6;5
+152;Jhon Arias;14;Palmeiras;st;29;1;4;8;8
+153;Maurício;14;Palmeiras;st;25;1;3;8;8
+154;Flaco López;14;Palmeiras;st;25;1;3;6;9
+155;Tiago Volpi;15;Red Bull Bragantino;gk;35;7;2;7;1
+156;Agustín Sant'Anna;15;Red Bull Bragantino;cb;29;1;6;6;4
+157;Guzmán Rodríguez;15;Red Bull Bragantino;cb;26;1;7;6;3
+158;Gustavo Marques;15;Red Bull Bragantino;cb;25;1;7;5;3
+159;Juninho Capixaba;15;Red Bull Bragantino;cb;29;1;6;7;5
+160;Fabinho;15;Red Bull Bragantino;mf;24;1;6;7;5
+161;Eric Ramires;15;Red Bull Bragantino;mf;26;1;6;7;5
+162;Lucas Barbosa;15;Red Bull Bragantino;mf;25;1;5;7;7
+163;Wallace Yan;15;Red Bull Bragantino;st;21;1;3;6;8
+164;Herrera;15;Red Bull Bragantino;st;23;1;3;6;8
+165;Eduardo Sasha;15;Red Bull Bragantino;st;34;1;3;6;8
+166;Marcelo Rangel;16;Remo;gk;37;7;2;6;1
+167;Marcelinho;16;Remo;cb;28;1;6;6;4
+168;Zé Ivaldo;16;Remo;cb;29;1;7;6;3
+169;Tchamba;16;Remo;cb;28;1;7;5;2
+170;Marlon;16;Remo;cb;32;1;6;6;4
+171;Zé Welison;16;Remo;mf;31;1;7;6;4
+172;Edson Fernando;16;Remo;mf;28;1;7;7;4
+173;Patrick;16;Remo;mf;34;1;5;7;6
+174;Jajá;16;Remo;st;28;1;3;6;8
+175;David Braga;16;Remo;mf;24;1;4;7;6
+176;Gabriel Taliari;16;Remo;st;29;1;3;6;8
+177;Diógenes;17;Santos;gk;25;6;2;6;1
+178;Rodinei;17;Santos;cb;34;1;6;7;4
+179;João Alencar;17;Santos;cb;19;1;6;5;2
+180;Willian Arão;17;Santos;mf;34;1;8;7;4
+181;Luan Peres;17;Santos;cb;32;1;7;6;2
+182;Arthur Melo;17;Santos;mf;30;1;7;9;6
+183;Gabriel Bontempo;17;Santos;mf;21;1;4;7;6
+184;Philippe Coutinho;17;Santos;mf;34;1;3;9;8
+185;Neymar;17;Santos;mf;34;1;2;10;10
+186;Everton Cebolinha;17;Santos;st;30;1;3;7;8
+187;Gabigol;17;Santos;st;30;1;3;7;9
+188;Rafael;18;São Paulo;gk;37;8;2;7;1
+189;Newton;18;São Paulo;cb;26;1;6;6;3
+190;Arboleda;18;São Paulo;cb;35;1;8;5;3
+191;Osorio;18;São Paulo;cb;20;1;6;5;2
+192;Pedro Lima;18;São Paulo;cb;20;1;6;6;4
+193;Bobadilla;18;São Paulo;mf;25;1;7;7;5
+194;Pablo Maia;18;São Paulo;mf;24;1;8;7;4
+195;Iago;18;São Paulo;cb;29;1;6;6;4
+196;Lucas Moura;18;São Paulo;st;34;1;3;7;8
+197;Gustavo Santana;18;São Paulo;st;21;1;3;6;7
+198;Calleri;18;São Paulo;st;33;1;4;6;9
+199;Léo Jardim;19;Vasco;gk;31;8;2;7;1
+200;Paulo Henrique;19;Vasco;cb;29;1;6;7;4
+201;Saldivia;19;Vasco;cb;23;1;7;6;2
+202;Robert Renan;19;Vasco;cb;22;1;7;7;3
+203;Cuiabano;19;Vasco;cb;22;1;6;7;4
+204;Sosa;19;Vasco;mf;24;1;7;7;5
+205;Thiago Mendes;19;Vasco;mf;34;1;7;7;5
+206;Lescano;19;Vasco;mf;24;1;4;7;7
+207;Andrés Gómez;19;Vasco;st;23;1;3;6;8
+208;Colidio;19;Vasco;st;26;1;3;7;8
+209;Bruno Duarte;19;Vasco;st;29;1;3;6;8
+210;Lucas Arcanjo;20;Vitória;gk;27;7;2;6;1
+211;Brítez;20;Vitória;cb;33;1;8;5;2
+212;Cacá;20;Vitória;cb;26;1;7;5;3
+213;Luan Cândido;20;Vitória;cb;26;1;6;7;4
+214;Jamerson;20;Vitória;cb;27;1;6;7;4
+215;Baralhas;20;Vitória;mf;28;1;7;6;4
+216;Martínez;20;Vitória;mf;29;1;7;7;4
+217;Matheuzinho;20;Vitória;mf;27;1;4;7;7
+218;Erick;20;Vitória;st;29;1;3;6;8
+219;Diego Tarzia;20;Vitória;st;22;1;3;6;7
+220;Renê;20;Vitória;st;25;1;3;5;7
