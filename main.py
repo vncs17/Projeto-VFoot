@@ -16,8 +16,8 @@ def main():
         print("   ", end="")
     print()
 
-    home = teams[int(input("Qual o time da casa? ")) - 1]
-    away = teams[int(input("Qual o time visitante? ")) - 1]
+    home = teams[int(input("Qual o time da casa? "))]
+    away = teams[int(input("Qual o time visitante? "))]
 
     is_watching = input("Assistir partida [S/N]? ").lower() == "s"
 

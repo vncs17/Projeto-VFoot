@@ -16,23 +16,27 @@ def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]
         dict[Team, int]: The result of the match
     """
     score = {x: 0 for x in [home, away]}
+    qualities: dict[Team, dict[str, float]] = {
+        team: {
+            # ** Represents dict unpacking
+            **{position: team.position_quality(position) for position in ("gk", "cb", "mf", "st")},
+            "overall": team.overall_quality()
+        }
+        for team in (home, away)
+    }
+
+    print(qualities)
    
     INITIAL_MINUTE = 1
     FINAL_MINUTE = 90
+    possession = home
+    defending = away
     for minute in range(INITIAL_MINUTE, FINAL_MINUTE + 1):       
         # Print time
         if is_watching:
             display.show_minute(minute)
 
-        # Define initial possession
-        if minute == INITIAL_MINUTE:
-            possession = home
-            defending = away
-        if minute == 46:
-            possession = away
-            defending = home
-
-        if simulate_chance(possession.mf_quality, defending.cb_quality):
+        if simulate_chance(qualities[possession]["mf"], qualities[defending]["cb"]):
             if is_watching:
                 display.show_chance(possession.name)
                 
@@ -50,7 +54,7 @@ def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]
                 elif is_watching:
                     display.show_miss("penalty")
 
-            elif simulate_goal(goal_prob(possession.st_quality, defending.gk_quality)):
+            elif simulate_goal(goal_prob(qualities[possession]["st"], qualities[defending]["gk"])):
                 score[possession] += 1
 
                 if is_watching:
@@ -62,13 +66,17 @@ def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]
         elif is_watching:
             display.show_skip()
             
-        prob_possession_change = possession_change(possession.average_quality, defending.average_quality)
+        prob_possession_change = possession_change(qualities[possession]["overall"], qualities[defending]["overall"])
         if d100() > prob_possession_change:
             possession, defending = defending, possession     
 
         # Half-Time
-        if minute == 45 and is_watching:
-            display.show_half_time()
+        if minute == 45:
+            possession = away
+            defending = home
+
+            if is_watching:
+                display.show_half_time()
         elif is_watching:
             display.wait(0.3)
 
