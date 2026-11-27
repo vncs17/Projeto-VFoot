@@ -3,7 +3,18 @@ from simulation.d100 import d100
 from simulation.match_events import goal_prob, possession_change, simulate_chance, simulate_goal, simulate_penalty
 import simulation.display as display
 
-def simulate_match(home: Team, away: Team, is_watching: bool):
+def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]:
+    """
+    Simulate the match between home and away team
+
+    Parameters:
+        home (Team): Home team
+        away (Team): Away team
+        is_watching (bool): If it is to print the events
+
+    Returns:
+        dict[Team, int]: The result of the match
+    """
     score = {x: 0 for x in [home, away]}
    
     INITIAL_MINUTE = 1

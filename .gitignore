@@ -13,3 +13,5 @@ Thumbs.db
 
 # Pasta de arquivos ignorados
 ignored/
+.vscode/
+tests/

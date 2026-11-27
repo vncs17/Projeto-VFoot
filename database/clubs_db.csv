@@ -1,21 +1,21 @@
-id,name,gk_quality,cb_quality,mf_quality,st_quality
-1,Athletico-PR,8,8,8,8
-2,Atlético-MG,8,8,8,8
-3,Bahia,7,7,8,8
-4,Botafogo,8,7,8,8
-5,Chapecoense,6,6,6,6
-6,Corinthians,8,8,7,7
-7,Coritiba,7,6,7,7
-8,Cruzeiro,8,7,8,9
-9,Flamengo,9,8,9,9
-10,Fluminense,8,7,8,8
-11,Grêmio,8,7,7,7
-12,Internacional,8,7,7,7
-13,Mirassol,7,7,7,7
-14,Palmeiras,9,9,8,8
-15,Red Bull Bragantino,7,7,8,7
-16,Remo,6,6,6,7
-17,Santos,7,7,8,8
-18,São Paulo,8,8,7,7
-19,Vasco,7,7,7,8
-20,Vitória,7,6,7,7
+id;name
+1;Athletico-PR
+2;Atlético-MG
+3;Bahia
+4;Botafogo
+5;Chapecoense
+6;Corinthians
+7;Coritiba
+8;Cruzeiro
+9;Flamengo
+10;Fluminense
+11;Grêmio
+12;Internacional
+13;Mirassol
+14;Palmeiras
+15;Red Bull Bragantino
+16;Remo
+17;Santos
+18;São Paulo
+19;Vasco
+20;Vitória
