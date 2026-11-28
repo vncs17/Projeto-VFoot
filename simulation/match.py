@@ -24,8 +24,6 @@ def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]
         }
         for team in (home, away)
     }
-
-    print(qualities)
    
     INITIAL_MINUTE = 1
     FINAL_MINUTE = 90
@@ -80,7 +78,7 @@ def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]
         elif is_watching:
             display.wait(0.3)
 
-    if not is_watching:
-        display.not_watching()
+    # if not is_watching:
+    #     display.not_watching()
 
     return score

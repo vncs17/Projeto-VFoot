@@ -1,5 +1,6 @@
 import csv
 from models import Player, Team
+from pathlib import Path
 
 def load_db()  -> dict[int, Team]:
     """
@@ -10,8 +11,13 @@ def load_db()  -> dict[int, Team]:
     """
     teams: dict[int, Team] = {}
 
+    BASE_DIR = Path(__file__).resolve().parent.parent
+
+    CLUBS_PATH = BASE_DIR / "database" / "clubs_db.csv"
+    PLAYERS_PATH = BASE_DIR / "database" / "players_db.csv"
+
     # Load clubs
-    with open("database/clubs_db.csv", "r", encoding="utf-8-sig") as file:
+    with open(CLUBS_PATH, "r", encoding="utf-8-sig") as file:
         clubs: csv.DictReader = csv.DictReader(file, delimiter=";")
 
         for club in clubs:
@@ -19,7 +25,7 @@ def load_db()  -> dict[int, Team]:
             teams[club_id] = Team(name=club["name"], id=club_id)
 
     # Load players into clubs
-    with open("database/players_db.csv", "r", encoding="utf-8-sig") as file:
+    with open(PLAYERS_PATH, "r", encoding="utf-8-sig") as file:
         players: csv.DictReader = csv.DictReader(file, delimiter=";")
 
         for player in players:

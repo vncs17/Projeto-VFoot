@@ -1,7 +1,6 @@
 from database import load_db
-from models import Team, Player
+from models import Team
 from simulation import simulate_match
-import csv
 
 
 def main():
