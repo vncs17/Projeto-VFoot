@@ -2,12 +2,15 @@ import csv
 from models import Player, Team
 from pathlib import Path
 
-def load_db()  -> dict[int, Team]:
+def load_db() -> dict[int, Team]:
     """
-    Loads the entire database, placing Player inside their Clubs
+    Load the entire database, placing each player inside their club.
 
-    Return:
-        dict[int, Team]: Dict with all the teams
+    The function reads the clubs and players CSV files, creates their
+    respective objects and associates each player with their team.
+
+    Returns:
+        dict[int, Team]: A dictionary containing all teams, indexed by their IDs
     """
     teams: dict[int, Team] = {}
 

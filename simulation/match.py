@@ -3,19 +3,24 @@ from simulation.d100 import d100
 from simulation.match_events import goal_prob, possession_change, simulate_chance, simulate_goal, simulate_penalty
 import simulation.display as display
 
-def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]:
+def simulate_match(home: Team, away: Team, is_watching: bool, testing: bool=False) -> dict[Team, int]:
     """
-    Simulate the match between home and away team
+    Simulate a football match between two teams.
+
+    The simulation runs for 90 minutes, handling scoring chances,
+    goals, penalties and possession changes. If watching is enabled,
+    match events are displayed in the terminal.
 
     Parameters:
-        home (Team): Home team
-        away (Team): Away team
-        is_watching (bool): If it is to print the events
+        home (Team): The home team
+        away (Team): The away team
+        is_watching (bool): Whether to display match events
 
     Returns:
-        dict[Team, int]: The result of the match
+        dict[Team, int]: A dictionary containing each team's
+                         final score, indexed by Team objects
     """
-    score = {x: 0 for x in [home, away]}
+    score: dict[Team, int] = {x: 0 for x in [home, away]}
     qualities: dict[Team, dict[str, float]] = {
         team: {
             # ** Represents dict unpacking
@@ -25,10 +30,10 @@ def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]
         for team in (home, away)
     }
    
-    INITIAL_MINUTE = 1
-    FINAL_MINUTE = 90
-    possession = home
-    defending = away
+    INITIAL_MINUTE: int = 1
+    FINAL_MINUTE: int = 90
+    possession: Team = home
+    defending: Team = away
     for minute in range(INITIAL_MINUTE, FINAL_MINUTE + 1):       
         # Print time
         if is_watching:
@@ -78,7 +83,7 @@ def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]
         elif is_watching:
             display.wait(0.3)
 
-    # if not is_watching:
-    #     display.not_watching()
+    if not is_watching and not testing:
+        display.not_watching()
 
     return score

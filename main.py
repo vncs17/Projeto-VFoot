@@ -3,7 +3,15 @@ from models import Team
 from simulation import simulate_match
 
 
-def main():
+def main() -> None:
+    """
+    Run the football simulator.
+
+    Load the database, display the available teams, collect the
+    user's match selections and simulate the match. Finally,
+    display the final scoreboard.
+    """
+    
     teams: dict[int, Team] = load_db()
 
     max_length = max(len(team.name) for team in teams.values())
