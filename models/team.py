@@ -40,3 +40,7 @@ class Team():
         qualities = [self.position_quality(pos) for pos in positions]
         overall = sum(qualities) / sum(num_players)
         return overall
+
+
+    def __str__(self) -> str:
+        return f"{self.name}"

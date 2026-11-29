@@ -1,6 +1,6 @@
 from models import Team
 from simulation.d100 import d100
-from simulation.match_events import goal_prob, possession_change, simulate_chance, simulate_goal, simulate_penalty
+from simulation.match_events import *
 import simulation.display as display
 
 def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]:
@@ -40,6 +40,7 @@ def simulate_match(home: Team, away: Team, is_watching: bool) -> dict[Team, int]
                 
             if simulate_penalty():
                 if is_watching:
+                    # Is bugged
                     display.show_penalty()
 
                 PROB_PENALTY_GOAL = 67
