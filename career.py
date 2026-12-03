@@ -1,24 +1,20 @@
-
 from random import shuffle
 
-from career import generate_calendar
+from career import generate_championship
 from database import load_db
-from models.team import Team
+from models import Team
 
 
 def main() -> None:
     teams: dict[int, Team] = load_db()
-    rand_teams: list[Team] = list(teams.values())
-    shuffle(rand_teams)
-    for team in rand_teams:
-        print(team)
 
-    # print_team_table(teams)
+    championship = generate_championship(list(teams.values()))
 
-    # chosen_team = input("Qual time você escolhe? ")
-
-
-    generate_calendar(teams)
+    for _, i in championship.items():
+        print(f"{_}:")
+        for j, k in i:
+            print("    " + j.name + " vs " + k.name)
+            
 
 
 

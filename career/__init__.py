@@ -1,1 +1,1 @@
-from util import generate_calendar
+from .championship import generate_championship

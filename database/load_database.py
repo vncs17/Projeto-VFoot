@@ -6,7 +6,7 @@ def load_db()  -> dict[int, Team]:
     """
     Loads the entire database, placing Player inside their Clubs
 
-    Return:
+    Returns:
         dict[int, Team]: Dict with all the teams
     """
     teams: dict[int, Team] = {}
