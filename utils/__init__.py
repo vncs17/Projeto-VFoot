@@ -1,0 +1,1 @@
+from .team_table import print_team_table
